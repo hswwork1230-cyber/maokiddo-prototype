@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>maokiddo · 為毛孩配對保母</title>
+<style>
+  :root{
+    --orange:#FF8A3D;
+    --orange-deep:#F2701E;
+    --ink:#2B2620;
+    --grey:#8A8178;
+    --bg:#FFF6EE;
+    --line:#F0E2D5;
+    --green:#3FBF7F;
+    --red:#FF5E6C;
+    --blue:#5B9CFF;
+    --gold:#F5B731;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    background:radial-gradient(140% 80% at 50% -20%, #FFE3CC 0%, var(--bg) 50%);
+    color:var(--ink);min-height:100dvh;display:flex;flex-direction:column;
+  }
+
+  /* ---- top nav ---- */
+  header{
+    position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:14px}
+  .logo{font-weight:900;font-size:22px;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+  .logo .paw{width:32px;height:32px;border-radius:10px;background:var(--orange);display:grid;place-items:center;color:#fff;font-size:18px;box-shadow:0 4px 10px -2px rgba(242,112,30,.6)}
+  .nav .spacer{flex:1}
+  .nav-link{font-size:14px;font-weight:700;color:var(--grey);text-decoration:none;padding:8px 12px;border-radius:10px}
+  .nav-link.active{color:var(--orange-deep);background:#FFF1E6}
+  .nav-link:hover{color:var(--ink)}
+  .avatar{width:38px;height:38px;border-radius:50%;background:#FFD9BD;display:grid;place-items:center;font-size:18px}
+
+  /* ---- main ---- */
+  main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:26px 24px 40px;display:grid;grid-template-columns:1fr;gap:24px}
+
+  .page-head{text-align:center}
+  .page-head h1{font-size:26px;font-weight:900}
+  .page-head p{margin-top:6px;color:var(--grey);font-size:14.5px}
+  .page-head b{color:var(--orange-deep)}
+
+  /* ---- booking context bar ---- */
+  .booking-bar{
+    display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;
+    background:#fff;border:1.5px solid var(--line);border-radius:16px;
+    padding:12px 20px;font-size:13.5px;box-shadow:0 4px 16px -8px rgba(120,70,20,.2);
+  }
+  .booking-bar .label{color:var(--grey);font-weight:600;white-space:nowrap}
+  .booking-bar .item{display:flex;align-items:center;gap:5px;font-weight:700;color:var(--ink);background:#FFF1E6;padding:5px 12px;border-radius:20px;white-space:nowrap}
+  .booking-bar .edit-btn{margin-left:4px;font-size:12px;font-weight:700;color:var(--orange-deep);background:none;border:1.5px solid var(--orange-deep);padding:4px 12px;border-radius:20px;cursor:pointer;white-space:nowrap}
+
+  /* filter chips bar */
+  .filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .filter{font-size:13px;font-weight:700;padding:8px 16px;border-radius:30px;border:1px solid var(--line);background:#fff;color:var(--grey);cursor:pointer}
+  .filter.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+  /* ---- stage ---- */
+  .stage{display:grid;grid-template-columns:minmax(0,440px);justify-content:center;gap:36px;align-items:start}
+  @media(min-width:980px){.stage{grid-template-columns:300px 440px 300px;justify-content:center;align-items:center}}
+  .side{display:none}
+  @media(min-width:980px){.side{display:block}}
+  .side .panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 30px -20px rgba(120,70,20,.4)}
+  .side h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+  .side .row{display:flex;gap:10px;font-size:13.5px;color:var(--grey);padding:9px 0;border-bottom:1px dashed var(--line);line-height:1.5}
+  .side .row:last-child{border:none}
+  .side .row .ic{font-size:17px}
+  .side.right .step{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;padding:8px 0}
+  .side.right .num{flex:none;width:24px;height:24px;border-radius:50%;background:#FFF1E6;color:var(--orange-deep);font-weight:900;display:grid;place-items:center;font-size:12px}
+
+  /* ---- deck ---- */
+  .deck-wrap{display:flex;flex-direction:column;align-items:center;gap:0}
+  .deck{position:relative;width:100%;max-width:440px;aspect-ratio:3/4.2}
+  .card{
+    position:absolute;inset:0;border-radius:26px;overflow:hidden;background:#ddd;cursor:grab;
+    box-shadow:0 22px 50px -18px rgba(70,40,10,.45);will-change:transform;user-select:none;
+    touch-action:none;display:flex;flex-direction:column;justify-content:flex-end;
+  }
+  .card.dragging{cursor:grabbing;transition:none}
+  .card .photo{position:absolute;inset:0;background:linear-gradient(140deg,#FFB36B,#F2701E)}
+  .card .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .card .shade{position:absolute;inset:0;background:linear-gradient(to top, rgba(20,12,4,.85) 0%, rgba(20,12,4,.35) 40%, rgba(20,12,4,0) 64%)}
+  .card .tags{position:absolute;top:16px;left:16px;right:16px;display:flex;gap:7px;flex-wrap:wrap}
+  .tag{font-size:12px;font-weight:800;padding:6px 11px;border-radius:30px;background:rgba(255,255,255,.94);color:var(--ink);display:flex;align-items:center;gap:4px}
+  .tag.verify{background:var(--green);color:#fff}
+  .tag.rec{background:var(--orange);color:#fff}
+  .card .info{position:relative;padding:20px 22px 24px;color:#fff;z-index:2}
+  .card .name{font-size:27px;font-weight:900}
+  .card .meta{margin-top:8px;font-size:14px;opacity:.95;display:flex;gap:16px;flex-wrap:wrap}
+  .card .meta span{display:flex;align-items:center;gap:4px}
+  .card .bio{margin-top:12px;font-size:13.5px;line-height:1.55;opacity:.92}
+  .card .chips{margin-top:13px;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:12px;font-weight:700;padding:6px 12px;border-radius:30px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(3px)}
+  .price{position:absolute;top:0;right:22px;transform:translateY(-50%);background:#fff;color:var(--orange-deep);font-weight:900;font-size:16px;padding:9px 15px;border-radius:30px;box-shadow:0 8px 18px -6px rgba(0,0,0,.35);z-index:3}
+  .price small{font-size:10px;color:var(--grey);font-weight:700}
+  .stamp{position:absolute;top:38px;font-size:34px;font-weight:900;letter-spacing:1px;padding:6px 18px;border-radius:12px;border:5px solid;opacity:0;z-index:4;pointer-events:none}
+  .stamp.like{left:24px;color:var(--green);border-color:var(--green);transform:rotate(-16deg)}
+  .stamp.nope{right:24px;color:var(--red);border-color:var(--red);transform:rotate(16deg)}
+
+  /* profile link button on card */
+  .card .profile-link{
+    display:inline-flex;align-items:center;gap:5px;
+    margin-top:12px;font-size:12.5px;font-weight:700;
+    color:rgba(255,255,255,.9);background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);padding:7px 16px;
+    border-radius:30px;cursor:pointer;backdrop-filter:blur(3px);
+    transition:background .15s;width:fit-content;
+  }
+  .card .profile-link:hover{background:rgba(255,255,255,.3)}
+
+  .empty{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;border-radius:26px;background:#FFF1E6;color:var(--grey);padding:30px}
+  .empty .big{font-size:58px}
+  .empty b{color:var(--ink);font-size:18px}
+  .empty button{margin-top:6px;border:none;background:var(--orange);color:#fff;font-weight:800;padding:12px 24px;border-radius:30px;cursor:pointer;font-size:14px}
+
+  /* ---- peek strip (sits directly below deck) ---- */
+  .peek-strip{
+    width:100%;max-width:440px;
+    background:#fff;border:1px solid var(--line);border-top:none;
+    border-radius:0 0 20px 20px;padding:13px 18px 14px;
+    box-shadow:0 12px 24px -14px rgba(70,40,10,.35);
+    display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;
+    margin-bottom:18px;
+  }
+  .peek-strip .pi{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--grey)}
+  .peek-strip .pi strong{color:var(--ink);font-weight:700}
+  .peek-strip .pi-wide{grid-column:1/-1}
+  .peek-strip .up-hint{
+    grid-column:1/-1;text-align:center;font-size:12px;color:var(--orange-deep);
+    font-weight:700;margin-top:2px;opacity:.8;
+  }
+
+  /* ---- action buttons ---- */
+  .actions{display:flex;align-items:center;justify-content:center;gap:20px}
+  .act{border:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:#fff;transition:transform .12s}
+  .act:hover{transform:translateY(-3px)}
+  .act:active{transform:scale(.9)}
+  .act.rewind{width:52px;height:52px;font-size:20px;color:var(--gold);box-shadow:0 6px 16px -6px rgba(245,183,49,.5);border:1px solid #fff0cc}
+  .act.nope{width:66px;height:66px;font-size:28px;color:var(--red);box-shadow:0 8px 20px -6px rgba(255,94,108,.5);border:1px solid #ffe1e4}
+  .act.info{width:52px;height:52px;font-size:20px;color:var(--blue);box-shadow:0 6px 16px -6px rgba(91,156,255,.5);border:1px solid #e1ecff}
+  .act.like{width:76px;height:76px;font-size:32px;color:#fff;background:linear-gradient(135deg,#FFA15C,#F2701E);box-shadow:0 12px 26px -6px rgba(242,112,30,.6)}
+  .hint{font-size:12.5px;color:var(--grey);margin-top:14px}
+
+  /* ---- match overlay ---- */
+  .match{position:fixed;inset:0;z-index:1000;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:28px;background:linear-gradient(160deg,#FF9D54 0%,#F2701E 60%,#E25E12 100%);overflow:hidden}
+  .match.show{display:flex;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .match h2{font-size:clamp(34px,6vw,52px);font-weight:900;letter-spacing:1px;text-shadow:0 3px 0 rgba(0,0,0,.12)}
+  .match .sub{margin-top:10px;font-size:clamp(14px,2.2vw,18px);opacity:.95;max-width:380px;line-height:1.55}
+  .mascots{display:flex;align-items:flex-end;margin:30px 0 8px;position:relative}
+  .mascot{width:clamp(120px,18vw,168px);height:auto;animation:pop .5s cubic-bezier(.2,1.3,.5,1) both}
+  .mascot.k{animation-delay:.12s;margin-left:-26px}
+  @keyframes pop{from{transform:translateY(40px) scale(.5);opacity:0}to{transform:none;opacity:1}}
+  .match .btns{margin-top:30px;display:flex;flex-direction:column;gap:12px;width:100%;max-width:320px}
+  .match .btns .primary{background:#fff;color:var(--orange-deep);border:none;font-weight:900;font-size:17px;padding:16px;border-radius:30px;cursor:pointer;box-shadow:0 10px 0 rgba(0,0,0,.12)}
+  .match .btns .primary:active{transform:translateY(6px);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+  .match .btns .ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);font-weight:800;font-size:15px;padding:13px;border-radius:30px;cursor:pointer}
+  .confetti{position:absolute;width:10px;height:15px;top:-20px;border-radius:2px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(560deg);opacity:.9}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo"><span class="paw">🐾</span>maokiddo</div>
+    <div class="spacer"></div>
+    <a class="nav-link active" href="#">配對</a>
+    <a class="nav-link" href="#">我的預約</a>
+    <a class="nav-link" href="#">訊息</a>
+    <a class="nav-link" href="#">收藏</a>
+    <div class="avatar">🙂</div>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <h1>為毛孩配對專屬保母</h1>
+    <p>依你的需求，在 <b>3 公里內</b> 找到 <b id="count">5</b> 位推薦保母 · 右滑送出邀請，左滑跳過</p>
+  </div>
+
+  <div class="booking-bar">
+    <span class="label">你的需求</span>
+    <span class="item">🐱 貓咪・橘子</span>
+    <span class="item">🏡 到府照護</span>
+    <span class="item">📅 7/1（一）〜 7/5（五）</span>
+    <span class="item">📍 大安區</span>
+    <button class="edit-btn" onclick="alert('（原型）返回上一頁修改預約需求')">修改需求</button>
+  </div>
+
+  <div class="filters">
+    <button class="filter on">🐱 貓咪</button>
+    <button class="filter">🐶 狗狗</button>
+    <button class="filter">📍 3km 內</button>
+    <button class="filter">⭐ 4.8 以上</button>
+    <button class="filter">💉 有認證</button>
+  </div>
+
+  <div class="stage">
+    <aside class="side left">
+      <div class="panel">
+        <h3>🛡️ 平台篩選標準</h3>
+        <div class="row"><span class="ic">🪪</span><span>所有保母通過良民證查核</span></div>
+        <div class="row"><span class="ic">🎓</span><span>完成 46 小時專業照護課程</span></div>
+        <div class="row"><span class="ic">⭐</span><span>依接單量・好評率・無負評排序</span></div>
+        <div class="row"><span class="ic">💰</span><span>100% 透明金流，每筆明細可查</span></div>
+      </div>
+    </aside>
+
+    <div class="deck-wrap">
+      <div class="deck" id="deck">
+        <div class="empty" id="empty">
+          <div class="big">🐱</div>
+          <b>今天的推薦看完囉！</b>
+          <div>明天會依你的滑動偏好<br>送上更適合的保母</div>
+          <button onclick="reset()">↺ 再看一輪</button>
+        </div>
+      </div>
+
+      <!-- peek strip: 卡片下方露出更多資訊 -->
+      <div class="peek-strip" id="peekStrip">
+        <div class="pi"><span>📦</span><span>已完成 <strong id="pkOrders">-</strong> 筆</span></div>
+        <div class="pi"><span>📅</span><span>最近可約 <strong id="pkDate">-</strong></span></div>
+        <div class="pi pi-wide"><span>🛎️ </span><strong id="pkSvc">-</strong></div>
+        <div class="up-hint">↑ 上滑或點 ℹ︎ 開啟完整保母資料 ↗</div>
+      </div>
+
+      <div class="actions">
+        <button class="act rewind" id="btnRewind" title="回上一位">↺</button>
+        <button class="act nope" id="btnNope" title="跳過">✕</button>
+        <button class="act info" id="btnInfo" title="查看完整檔案">ℹ︎</button>
+        <button class="act like" id="btnLike" title="喜歡">♥</button>
+      </div>
+      <div class="hint">左滑跳過・右滑邀請・上滑查看完整資料</div>
+    </div>
+
+    <aside class="side right">
+      <div class="panel">
+        <h3>💡 右滑之後會發生什麼</h3>
+        <div class="step"><span class="num">1</span><span>右滑喜歡，系統帶入你的預約需求，送出邀請給保母</span></div>
+        <div class="step"><span class="num">2</span><span>保母 24 小時內確認或婉拒，可討論細節後再決定</span></div>
+        <div class="step"><span class="num">3</span><span>保母確認後透明金流付款，毛孩享家人的愛與保障</span></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- match overlay -->
+<div class="match" id="match">
+  <h2>邀請已送出！</h2>
+  <div class="sub">你的預約邀請已送給 <b id="matchName">保母</b><br>保母確認後即正式成立，最長 24 小時內會收到通知 🧡</div>
+  <div class="mascots">
+    <svg class="mascot" viewBox="0 0 120 140">
+      <ellipse cx="60" cy="128" rx="34" ry="7" fill="rgba(0,0,0,.15)"/>
+      <path d="M30 52 L18 30 L40 44 Z" fill="#C98A52"/>
+      <path d="M90 52 L104 36 L98 58 Z" fill="#C98A52"/>
+      <rect x="34" y="46" width="52" height="62" rx="26" fill="#D89B5E"/>
+      <circle cx="60" cy="60" r="36" fill="#E2A968"/>
+      <circle cx="49" cy="56" r="5.5" fill="#2B2620"/>
+      <circle cx="71" cy="56" r="5.5" fill="#2B2620"/>
+      <circle cx="51" cy="54" r="1.6" fill="#fff"/>
+      <circle cx="73" cy="54" r="1.6" fill="#fff"/>
+      <ellipse cx="60" cy="68" rx="6" ry="4.5" fill="#2B2620"/>
+      <path d="M60 72 q0 8 7 9" fill="none" stroke="#2B2620" stroke-width="3" stroke-linecap="round"/>
+      <path d="M66 80 q6 3 11 -1" fill="none" stroke="#E8788A" stroke-width="4" stroke-linecap="round"/>
+      <path d="M40 96 q20 14 40 0 v14 q-20 10 -40 0 Z" fill="#FF8A3D"/>
+      <circle cx="60" cy="96" r="4" fill="#F2701E"/>
+    </svg>
+    <svg class="mascot k" viewBox="0 0 120 140">
+      <ellipse cx="60" cy="128" rx="32" ry="7" fill="rgba(0,0,0,.15)"/>
+      <path d="M34 48 L28 26 L48 42 Z" fill="#9AA0A6"/>
+      <path d="M86 48 L92 26 L72 42 Z" fill="#9AA0A6"/>
+      <path d="M36 70 h48 v22 a24 24 0 0 1 -48 0 Z" fill="#F4F6F8"/>
+      <circle cx="60" cy="58" r="34" fill="#AEB4BA"/>
+      <path d="M26 58 a34 34 0 0 1 68 0 v6 h-68 Z" fill="#AEB4BA"/>
+      <path d="M60 36 q-3 10 0 18 q3 -8 0 -18Z" fill="#8A9197" opacity=".6"/>
+      <ellipse cx="49" cy="58" rx="5" ry="6" fill="#E0A23B"/>
+      <ellipse cx="71" cy="58" rx="5" ry="6" fill="#7FD6B0"/>
+      <ellipse cx="49" cy="58" rx="1.6" ry="5" fill="#2B2620"/>
+      <ellipse cx="71" cy="58" rx="1.6" ry="5" fill="#2B2620"/>
+      <path d="M60 68 l-4 4 h8 Z" fill="#E8788A"/>
+      <path d="M60 72 v4" stroke="#2B2620" stroke-width="2" stroke-linecap="round"/>
+      <g stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85">
+        <path d="M30 66 h14"/><path d="M30 72 h14"/>
+        <path d="M90 66 h-14"/><path d="M90 72 h-14"/>
+      </g>
+    </svg>
+  </div>
+  <div class="btns">
+    <button class="primary" onclick="goBook()">💬 先和保母聊聊細節</button>
+    <button class="ghost" onclick="keepSwiping()">繼續邀請其他保母</button>
+  </div>
+</div>
+
+<script>
+const CARES = [
+  {name:"Arisa 老師", area:"大安區", dist:1.2, rate:4.9, reviews:127, price:680, orders:127, verify:true, rec:true, seed:"arisa",
+   photo:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&h=1000&fit=crop&q=80",
+   bio:"專職貓咪保母 7 年，擅長高敏感、初次寄宿貓。提供每日影像回報。",
+   chips:["🐱 貓專家","📷 影像回報","💉 認證 46hr","🏠 純到府"],
+   services:[
+     {n:"到府照護（全日）",p:"$680/日"},
+     {n:"急單加價（24hr 內）",p:"+$200"},
+     {n:"投藥・特殊照護",p:"+$100"},
+     {n:"每日影像回報",p:"免費附加"},
+   ],
+   available:["7/1","7/2","7/3","7/4","7/5"],
+   reviews_sample:[
+     {emo:"🐱",name:"橘子媽",stars:5,text:"Arisa 非常專業，我家橘子第一次寄宿完全沒有應激！每天的影片讓我安心很多。"},
+     {emo:"🐈",name:"Mango飼主",stars:5,text:"回覆訊息很快，準時到府，毛孩狀態超好。強烈推薦！"},
+   ]},
+  {name:"Nancy", area:"信義區", dist:2.4, rate:4.8, reviews:89, price:550, orders:89, verify:true, rec:true, seed:"nancy",
+   photo:"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&h=1000&fit=crop&q=80",
+   bio:"全職保母，住家寬敞可寄宿。耐心細膩，熟悉幼貓與多貓家庭。",
+   chips:["🐱🐶 貓狗皆可","🏡 可寄宿","⭐ 零負評","🚗 可接送"],
+   services:[
+     {n:"到府照護（全日）",p:"$550/日"},
+     {n:"住家寄宿",p:"$600/日"},
+     {n:"接送服務",p:"+$150"},
+     {n:"多貓折扣（第 2 隻起）",p:"-$100"},
+   ],
+   available:["7/1","7/2","7/5"],
+   reviews_sample:[
+     {emo:"🐱",name:"豆腐飼主",stars:5,text:"住家環境整潔，Nancy 非常有愛心，我家豆腐適應超快，像回家一樣。"},
+     {emo:"🐶",name:"柴犬爸",stars:4,text:"接送服務很方便，溝通清楚，下次還會預約。"},
+   ]},
+  {name:"佩芸", area:"中山區", dist:0.8, rate:5.0, reviews:42, price:500, orders:42, verify:true, rec:false, seed:"peiyun",
+   photo:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&h=1000&fit=crop&q=80",
+   bio:"獸醫助理出身，對特殊照護特別有經驗。回覆訊息超快。",
+   chips:["🩺 醫護背景","⚡ 急單可接","🐱 貓專家","💬 秒回"],
+   services:[
+     {n:"到府照護（全日）",p:"$500/日"},
+     {n:"急單（24hr 內）",p:"+$150"},
+     {n:"投藥・皮下注射",p:"+$100"},
+     {n:"術後照護",p:"依情況報價"},
+   ],
+   available:["7/1","7/2","7/3","7/4","7/5"],
+   reviews_sample:[
+     {emo:"🩺",name:"咪咪飼主",stars:5,text:"佩芸幫我家咪咪打皮下注射，超有經驗也超溫柔，比去動物醫院還省事！"},
+     {emo:"🐱",name:"花花媽",stars:5,text:"秒回是真的！有任何問題都立刻回答，給我很大的安全感。"},
+   ]},
+  {name:"Kevin", area:"松山區", dist:3.0, rate:4.7, reviews:64, price:600, orders:64, verify:true, rec:false, seed:"kevin",
+   photo:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&h=1000&fit=crop&q=80",
+   bio:"假日保母，固定運動習慣，適合需要散步陪伴的活潑毛孩。",
+   chips:["🚶 獨立散步","🐶 大型犬 OK","📷 影像回報","🌙 可過夜"],
+   services:[
+     {n:"到府照護（半日）",p:"$350/次"},
+     {n:"獨立散步（45 分）",p:"$300/次"},
+     {n:"全日照護",p:"$600/日"},
+     {n:"過夜陪伴",p:"$800/晚"},
+   ],
+   available:["7/5"],
+   reviews_sample:[
+     {emo:"🐶",name:"拉拉飼主",stars:5,text:"Kevin 帶我家拉拉去公園跑，回來超累超開心，這才是正常生活！"},
+     {emo:"🦮",name:"黃金媽",stars:4,text:"大型犬友善！Kevin 體力很好，狗狗完全玩到位。"},
+   ]},
+  {name:"小米", area:"大安區", dist:1.7, rate:4.9, reviews:38, price:520, orders:38, verify:true, rec:true, seed:"xiaomi",
+   photo:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&h=1000&fit=crop&q=80",
+   bio:"溫柔有耐心，擅長安撫怕生的貓。家中無其他寵物，環境單純安靜。",
+   chips:["🤫 環境安靜","🐱 親親貓","🧼 整潔","💉 認證 46hr"],
+   services:[
+     {n:"到府照護（全日）",p:"$520/日"},
+     {n:"貓咪行為安撫",p:"免費附加"},
+     {n:"環境清潔紀錄",p:"免費附加"},
+     {n:"每日相片回報（3 張）",p:"免費附加"},
+   ],
+   available:["7/1","7/2","7/3","7/4","7/5"],
+   reviews_sample:[
+     {emo:"🐱",name:"怕生貓飼主",stars:5,text:"我家貓超怕生，但小米第一次就讓牠靠過去了。太神了！"},
+     {emo:"😻",name:"三花媽",stars:5,text:"環境超乾淨，每天都有認真拍照回報，細心程度讓我感動。"},
+   ]},
+];
+
+function openProfile(){ window.open('sitter-profile.html','_blank'); }
+
+const deck = document.getElementById('deck');
+const empty = document.getElementById('empty');
+const matchEl = document.getElementById('match');
+let cards = [];
+let history = [];
+let remaining = [...CARES];
+
+/* ---- card builder ---- */
+function buildCard(data){
+  const el = document.createElement('div');
+  el.className='card';
+  el.innerHTML = `
+    <div class="photo"><img src="${data.photo}" referrerpolicy="no-referrer" loading="eager"
+      onerror="this.onerror=null;this.src='https://picsum.photos/seed/${data.seed}/800/1000'"></div>
+    <div class="shade"></div>
+    <div class="stamp like">LIKE</div>
+    <div class="stamp nope">NOPE</div>
+    <div class="tags">
+      ${data.rec?'<span class="tag rec">🏅 平台推薦</span>':''}
+      ${data.verify?'<span class="tag verify">✓ 良民證・認證</span>':''}
+      <span class="tag">⭐ ${data.rate} (${data.reviews})</span>
+    </div>
+    <div class="info">
+      <div class="price">$${data.price}<small>/日起</small></div>
+      <div class="name">${data.name}</div>
+      <div class="meta">
+        <span>📍 ${data.area} · ${data.dist}km</span>
+        <span>⭐ ${data.rate} 好評</span>
+      </div>
+      <div class="bio">${data.bio}</div>
+      <div class="chips">${data.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+      <button class="profile-link"
+        onpointerdown="event.stopPropagation()"
+        onclick="openProfile();event.stopPropagation()">查看完整資料 ↗</button>
+    </div>`;
+  attachDrag(el);
+  return el;
+}
+
+/* ---- render ---- */
+function render(){
+  cards.forEach(c=>c.remove());
+  cards = [];
+  remaining.forEach(data=>{
+    const el = buildCard(data);
+    deck.insertBefore(el, empty);
+    cards.push(el);
+  });
+  cards.forEach((el,depth)=>{
+    el.style.zIndex = 100 - depth;
+    if(depth>0){
+      el.style.transform = `scale(${1-depth*0.04}) translateY(${depth*14}px)`;
+      el.style.filter = 'brightness(.97)';
+    }
+    el.style.display = depth<3 ? 'flex':'none';
+  });
+  empty.style.display = remaining.length? 'none':'flex';
+  document.getElementById('count').textContent = remaining.length;
+  updatePeek();
+}
+
+/* ---- peek strip ---- */
+function updatePeek(){
+  const strip = document.getElementById('peekStrip');
+  if(!remaining.length){ strip.style.display='none'; return; }
+  strip.style.display='grid';
+  const d = remaining[0];
+  document.getElementById('pkOrders').textContent = d.orders;
+  document.getElementById('pkDate').textContent = d.available.length ? d.available[0] : '已約滿';
+  document.getElementById('pkSvc').textContent = d.services.slice(0,2).map(s=>s.n).join('・');
+}
+
+/* ---- drag ---- */
+function topCard(){ return cards[0]; }
+
+function attachDrag(el){
+  let startX=0,startY=0,curX=0,curY=0,active=false;
+  const stampLike = el.querySelector('.stamp.like');
+  const stampNope = el.querySelector('.stamp.nope');
+  function down(x,y){ if(el!==topCard())return; active=true;startX=x;startY=y;el.classList.add('dragging'); }
+  function move(x,y){
+    if(!active)return;
+    curX=x-startX; curY=y-startY;
+    el.style.transform=`translate(${curX}px,${curY}px) rotate(${curX/16}deg)`;
+    const k=Math.min(Math.abs(curX)/130,1);
+    if(curX>0){stampLike.style.opacity=k;stampNope.style.opacity=0;}
+    else{stampNope.style.opacity=k;stampLike.style.opacity=0;}
+  }
+  function up(){
+    if(!active)return; active=false; el.classList.remove('dragging');
+    stampLike.style.opacity=0; stampNope.style.opacity=0;
+    if(curY<-90 && Math.abs(curY)>Math.abs(curX)){
+      // up swipe → open profile in new tab, reset card position
+      el.style.transition='transform .2s ease';
+      el.style.transform='';
+      setTimeout(()=>{el.style.transition='';},200);
+      openProfile();
+    } else if(curX>120) fly(el,1);
+    else if(curX<-120) fly(el,-1);
+    else { el.style.transform=''; }
+    curX=0; curY=0;
+  }
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);down(e.clientX,e.clientY);});
+  el.addEventListener('pointermove',e=>move(e.clientX,e.clientY));
+  el.addEventListener('pointerup',up);
+  el.addEventListener('pointercancel',up);
+}
+
+function fly(el, dir){
+  el.style.transition='transform .45s ease, opacity .45s ease';
+  el.style.transform=`translate(${dir*700}px, -50px) rotate(${dir*30}deg)`;
+  el.style.opacity='0';
+  const data = remaining[0];
+  history.push(data);
+  setTimeout(()=>{ remaining.shift(); render(); if(dir>0) showMatch(data); },300);
+}
+
+function programmatic(dir){
+  const el=topCard(); if(!el)return;
+  el.style.transition='transform .12s';
+  el.style.transform=`translate(${dir*36}px,0) rotate(${dir*4}deg)`;
+  el.querySelector(dir>0?'.stamp.like':'.stamp.nope').style.opacity=1;
+  setTimeout(()=>{el.style.transition='';fly(el,dir);},120);
+}
+
+/* ---- buttons ---- */
+document.getElementById('btnLike').onclick=()=>programmatic(1);
+document.getElementById('btnNope').onclick=()=>programmatic(-1);
+document.getElementById('btnInfo').onclick=()=>{ if(remaining.length) openProfile(); };
+document.getElementById('btnRewind').onclick=()=>{ if(!history.length)return; remaining.unshift(history.pop()); render(); };
+
+document.addEventListener('keydown',e=>{
+  if(matchEl.classList.contains('show'))return;
+  if(e.key==='ArrowRight')programmatic(1);
+  if(e.key==='ArrowLeft')programmatic(-1);
+  if(e.key==='ArrowUp'&&remaining.length) openProfile();
+});
+
+/* ---- match overlay ---- */
+function showMatch(data){ document.getElementById('matchName').textContent=data.name; matchEl.classList.add('show'); confetti(); }
+function keepSwiping(){ matchEl.classList.remove('show'); }
+function goBook(){ alert('（原型）進入聊天室：與保母確認照護細節 → 保母接受邀請 → 透明金流付款完成預約。'); matchEl.classList.remove('show'); }
+function reset(){ remaining=[...CARES]; history=[]; render(); }
+
+function confetti(){
+  const colors=['#FFD23F','#fff','#FF5E6C','#3FBF7F','#FFB36B'];
+  for(let i=0;i<40;i++){
+    const c=document.createElement('div');c.className='confetti';
+    c.style.left=Math.random()*100+'%';c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(1.8+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.5)+'s';
+    matchEl.appendChild(c);setTimeout(()=>c.remove(),3600);
+  }
+}
+
+render();
+</script>
+</body>
+</html>

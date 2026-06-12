@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{照護員姓名}}・{{地區}}到府寵物保母｜貓狗照護＆到府美容 — maokiddo</title>
+<meta name="description" content="在 maokiddo 找到你信任的到府寵物照護員。通過身份驗證與課程認證，提供到府照護、到府美容服務，即時照片回報、首次免費家訪，平台保障每筆訂單。">
+<meta property="og:title" content="{{照護員姓名}}・{{地區}}到府寵物保母 — maokiddo">
+<meta property="og:description" content="在 maokiddo 找到你信任的到府寵物照護員。通過身份驗證與課程認證，提供到府照護、到府美容服務，即時照片回報、首次免費家訪，平台保障每筆訂單。">
+<meta property="og:type" content="profile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   maokiddo design tokens（沿用 fe-uat 視覺）
+   ═══════════════════════════════════════════════ */
+:root{
+  --p-900:#7A2D10;
+  --p-700:#B54620;
+  --p-600:#E05A22;
+  --p-500:#F27541;
+  --p-400:#FB976E;
+  --p-300:#FDB79A;
+  --p-200:#FED1BC;
+  --p-100:#FDE8DF;
+  --p-50 :#FEF3EC;
+
+  --b-900:#1F1B18;
+  --b-800:#2B2724;
+  --b-700:#4A4542;
+  --b-600:#6B6661;
+  --b-500:#8E8984;
+  --b-400:#B5B0AB;
+  --b-300:#D6D2CD;
+  --b-200:#E8E4DF;
+  --b-100:#F2EEE9;
+  --b-50 :#F9F7F4;
+
+  --bg:#FFFFFF;
+  --surface:#FFFFFF;
+  --text:var(--b-900);
+  --muted:var(--b-600);
+  --faint:var(--b-400);
+  --border:var(--b-200);
+  --divider:var(--b-100);
+
+  --success:#2E7D32;
+  --success-pale:#EDF7EE;
+  --gold:#F5A524;
+
+  --r-sm:8px;
+  --r-md:12px;
+  --r-lg:16px;
+  --r-xl:24px;
+  --r-2xl:32px;
+  --r-full:9999px;
+
+  --sh-1: 0 1px 2px rgba(31,27,24,.04), 0 1px 1px rgba(31,27,24,.03);
+  --sh-2: 0 4px 14px rgba(31,27,24,.06), 0 2px 4px rgba(31,27,24,.03);
+  --sh-3: 0 12px 28px rgba(31,27,24,.08), 0 4px 8px rgba(31,27,24,.04);
+  --sh-btn: 0 6px 16px rgba(242,117,65,.28);
+
+  --font:"Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --tr:200ms cubic-bezier(0.16,1,0.3,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth}
+body{font-family:var(--font);font-size:15px;color:var(--text);background:var(--bg);line-height:1.7;min-height:100dvh;letter-spacing:.01em}
+img{display:block;max-width:100%}
+button{cursor:pointer;font-family:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ═══ NAVBAR ═══ */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;padding:0 32px;gap:32px}
+.nav-logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700;color:var(--text);letter-spacing:-.02em}
+.nav-logo-mark{width:34px;height:34px;display:inline-block}
+.nav-links{display:flex;gap:24px;flex:1}
+.nav-link{font-size:15px;font-weight:500;color:var(--b-700);transition:color var(--tr)}
+.nav-link:hover{color:var(--p-500)}
+.nav-back{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);background:none;border:none;padding:6px 10px;border-radius:var(--r-full);transition:all var(--tr)}
+.nav-back:hover{background:var(--b-50);color:var(--text)}
+.nav-user{width:38px;height:38px;border-radius:var(--r-full);background:var(--b-100);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+/* ═══ HERO GALLERY ═══ */
+.gallery{width:100%;background:#0b0b0b;position:relative}
+.g-main{position:relative;overflow:hidden;background:#000}
+.g-img{width:100%;height:clamp(320px,52vw,620px);object-fit:cover;display:block;transition:opacity .3s ease}
+.g-img.fade{opacity:0}
+.g-grad{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,0) 100%);pointer-events:none}
+
+.g-caption-bar{position:absolute;left:0;right:0;bottom:52px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 28px;gap:16px}
+.g-caption{font-size:17px;font-weight:600;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5);line-height:1.5;max-width:72%;letter-spacing:.01em}
+.g-verified{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:12px;font-weight:600;padding:6px 12px;border-radius:var(--r-full);border:1px solid rgba(255,255,255,.18)}
+.g-dot-live{width:6px;height:6px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+
+.g-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);color:#fff;display:flex;align-items:center;justify-content:center;z-index:5;transition:all var(--tr)}
+.g-arrow:hover{background:rgba(255,255,255,.32);transform:translateY(-50%) scale(1.05)}
+.g-prev{left:20px}
+.g-next{right:20px}
+
+.g-dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:5}
+.g-dot-btn{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer;border:none;padding:0;transition:all var(--tr)}
+.g-dot-btn.on{width:22px;border-radius:3px;background:#fff}
+
+.g-count{position:absolute;top:18px;right:18px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.48);backdrop-filter:blur(4px);color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:var(--r-full)}
+
+.g-thumbs{display:flex;gap:4px;background:#111;overflow-x:auto;scrollbar-width:none;padding:4px}
+.g-thumbs::-webkit-scrollbar{display:none}
+.g-thumb{flex-shrink:0;width:clamp(90px,15vw,148px);height:clamp(60px,10vw,95px);overflow:hidden;cursor:pointer;opacity:.5;transition:all var(--tr);outline:2px solid transparent;outline-offset:-2px;border-radius:2px}
+.g-thumb img{width:100%;height:100%;object-fit:cover}
+.g-thumb:hover{opacity:.8}
+.g-thumb.on{opacity:1;outline-color:var(--p-500)}
+
+/* ═══ LAYOUT ═══ */
+.wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:32px 24px 160px;
+  display:grid;
+  grid-template-columns:1fr 380px;
+  grid-template-areas:
+    "hero side"
+    "main side";
+  gap:24px 40px;
+  align-items:start;
+}
+.col-main{grid-area:main;min-width:0;display:flex;flex-direction:column;gap:24px}
+.col-side{grid-area:side;display:flex;flex-direction:column;gap:16px}
+
+/* ═══ HERO CARD ═══ */
+.hero{grid-area:hero;background:var(--surface);border-radius:var(--r-2xl);border:1px solid var(--border);box-shadow:var(--sh-2);padding:28px 32px;position:relative}
+.hero-top{display:flex;gap:20px;align-items:flex-start}
+.hero-avatar-wrap{position:relative;flex-shrink:0}
+.hero-avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:var(--sh-2)}
+.hero-verified-dot{position:absolute;bottom:2px;right:2px;width:26px;height:26px;border-radius:50%;background:var(--p-500);border:3px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff}
+.hero-name{font-size:28px;font-weight:700;margin-bottom:4px;letter-spacing:-.01em;line-height:1.25}
+.hero-tagline{font-size:15px;color:var(--muted);line-height:1.6;margin-bottom:14px;max-width:520px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.meta-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:var(--r-full);font-size:13px;font-weight:500;background:var(--p-100);color:var(--p-700)}
+.meta-chip.neutral{background:var(--b-100);color:var(--b-700)}
+.rating{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.stars{display:flex;gap:1px;color:var(--gold)}
+.star{font-size:15px}
+.r-score{font-weight:700;font-size:16px}
+.r-count{color:var(--muted)}
+.r-sep{color:var(--border)}
+
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px;padding-top:24px;border-top:1px solid var(--divider)}
+.stat{display:flex;flex-direction:column;gap:4px}
+.stat-v{font-size:22px;font-weight:700;color:var(--text);display:flex;align-items:baseline;gap:4px}
+.stat-v small{font-size:13px;font-weight:500;color:var(--muted)}
+.stat-l{font-size:12px;color:var(--muted);font-weight:500}
+.stat-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ADE80;margin-right:4px;transform:translateY(-2px)}
+
+/* ═══ CARD ═══ */
+.card{background:var(--surface);border-radius:var(--r-xl);border:1px solid var(--border);box-shadow:var(--sh-1);overflow:hidden;transition:box-shadow var(--tr)}
+.card:hover{box-shadow:var(--sh-2)}
+.card-hd{padding:22px 26px 4px;display:flex;align-items:center;gap:10px}
+.hd-icon{width:36px;height:36px;border-radius:var(--r-md);background:var(--p-50);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.card-hd h2{font-size:18px;font-weight:700;letter-spacing:-.005em}
+.card-hd .hd-sub{font-size:13px;color:var(--muted);margin-left:auto;font-weight:500}
+.card-bd{padding:18px 26px 26px}
+
+/* ═══ ABOUT ═══ */
+.about{font-size:15px;color:var(--b-700);line-height:1.85}
+.about strong{color:var(--text);font-weight:600}
+.about p+p{margin-top:12px}
+
+/* ═══ SERVICE EXPLAIN ═══ */
+.svc-explain{display:flex;flex-direction:column;gap:16px}
+.svc-explain-item{display:flex;gap:16px;padding:18px;background:var(--b-50);border-radius:var(--r-lg);border:1px solid var(--divider)}
+.svc-explain-ico{width:48px;height:48px;border-radius:var(--r-md);background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:var(--sh-1)}
+.svc-explain-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.svc-explain-price{font-size:12px;font-weight:600;padding:2px 8px;border-radius:var(--r-full);background:var(--p-100);color:var(--p-700)}
+.svc-explain-desc{font-size:13.5px;color:var(--b-700);line-height:1.75}
+.svc-explain-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.svc-explain-tag{font-size:12px;font-weight:500;padding:3px 10px;border-radius:var(--r-full);background:#fff;border:1px solid var(--border);color:var(--b-700)}
+.svc-explain-note{display:flex;align-items:flex-start;gap:6px;margin-top:10px;font-size:12px;color:var(--p-700);font-weight:500;line-height:1.5}
+
+/* ═══ CERT LIST ═══ */
+.cert-list{display:flex;flex-direction:column;gap:10px}
+.cert{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;background:var(--b-50);border-radius:var(--r-md);border:1px solid var(--divider)}
+.cert-ico{width:36px;height:36px;border-radius:var(--r-full);background:var(--success-pale);color:var(--success);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.cert-t{font-size:15px;font-weight:700;margin-bottom:2px}
+.cert-d{font-size:13px;color:var(--muted);line-height:1.6}
+.cert-sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cert-chip{font-size:12px;font-weight:500;padding:3px 10px;border-radius:var(--r-full);background:#fff;border:1px solid var(--border);color:var(--b-700)}
+
+/* ═══ PET TYPES & SKILLS ═══ */
+.pets{display:flex;gap:12px;margin-bottom:16px}
+.pet{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:var(--r-lg);background:var(--b-50);border:1.5px solid var(--border);color:var(--b-600);font-size:14px;font-weight:600;transition:all var(--tr)}
+.pet.on{background:var(--p-50);border-color:var(--p-300);color:var(--p-700)}
+.pet-mascot{width:44px;height:44px;object-fit:contain;flex-shrink:0}
+.skills-label{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:500}
+.skills{display:flex;flex-wrap:wrap;gap:7px}
+.skill{padding:6px 14px;border-radius:var(--r-full);font-size:13px;font-weight:500;background:var(--b-50);border:1px solid var(--border);color:var(--b-700)}
+.skill.hi{background:var(--p-100);border-color:var(--p-200);color:var(--p-700)}
+.skill.style{background:#EEF9F0;border-color:#BBF7D0;color:#166534}
+.dog-size-info{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px}
+.dog-sz{font-size:13px}
+.dog-sz.ok{color:var(--b-700);font-weight:500}
+.dog-sz.no{color:var(--faint);text-decoration:line-through}
+.dog-sz-sep{color:var(--b-300);font-size:11px}
+
+/* ═══ ABOUT PHILOSOPHY ═══ */
+.about-philosophy{margin-top:18px;padding:18px 20px;background:var(--b-50);border-radius:var(--r-lg);border-left:3px solid var(--p-400)}
+.philo-title{font-size:13px;font-weight:700;color:var(--p-600);margin-bottom:8px;letter-spacing:.01em}
+.about-philosophy p{font-size:14px;color:var(--b-700);line-height:1.75;margin-bottom:8px}
+.about-philosophy p:last-child{margin-bottom:0}
+
+/* ═══ SERVICE FLOW ═══ */
+.td-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.td-steps{padding:22px 26px 26px;display:flex;flex-direction:column;gap:14px}
+.td-step{display:flex;gap:14px;align-items:flex-start}
+.td-num{width:32px;height:32px;border-radius:var(--r-full);background:var(--p-100);color:var(--p-600);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.td-num.free{background:var(--success-pale);color:var(--success);font-size:15px}
+.td-text{font-size:14.5px;color:var(--b-700);line-height:1.7;padding-top:4px}
+.td-text strong{color:var(--text);font-weight:600}
+.td-badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:var(--r-full);font-size:11px;font-weight:600;background:var(--success-pale);color:var(--success);vertical-align:middle}
+.td-sub-item{display:block;font-size:13px;color:var(--b-600);line-height:1.65;margin-top:6px;padding-left:4px}
+
+/* ═══ SERVICE CONDITIONS ═══ */
+.conds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cond{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:14px;color:var(--b-700)}
+.cond-ok{width:22px;height:22px;border-radius:50%;background:var(--success-pale);color:var(--success);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px}
+.cond-no{width:22px;height:22px;border-radius:50%;background:var(--b-100);color:var(--faint);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px}
+.cond.no{color:var(--muted)}
+
+/* ═══ REVIEWS ═══ */
+.rev-summary{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;padding:22px 26px;background:var(--p-50);border-radius:var(--r-lg);margin-bottom:20px}
+.rev-overall{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2px}
+.rev-big{font-size:42px;font-weight:900;color:var(--p-700);line-height:1;letter-spacing:-.02em}
+.rev-big-stars{color:var(--gold);font-size:15px;letter-spacing:1px;margin-top:4px}
+.rev-big-cnt{font-size:13px;color:var(--muted);margin-top:4px}
+.rev-cats{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.rev-cat{display:grid;grid-template-columns:80px 1fr 30px;gap:10px;align-items:center;font-size:13px}
+.rev-cat-l{color:var(--b-700);font-weight:500}
+.rev-cat-bar{height:6px;background:#fff;border-radius:var(--r-full);overflow:hidden;position:relative}
+.rev-cat-fill{height:100%;background:var(--p-500);border-radius:var(--r-full);transition:width .8s ease}
+.rev-cat-v{font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;text-align:right}
+
+.rev-list{display:flex;flex-direction:column;gap:14px}
+.rev-item{padding:18px 20px;background:#fff;border-radius:var(--r-lg);border:1px solid var(--border)}
+.rev-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rev-avatar{width:36px;height:36px;border-radius:var(--r-full);background:var(--p-100);color:var(--p-600);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.rev-meta{flex:1;min-width:0}
+.rev-name{font-size:14px;font-weight:600;color:var(--text)}
+.rev-pet{font-size:12px;color:var(--muted);margin-top:1px}
+.rev-stars{color:var(--gold);font-size:12px;letter-spacing:1px}
+.rev-date{font-size:12px;color:var(--faint)}
+.rev-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.rev-tag{display:inline-block;padding:2px 9px;border-radius:var(--r-full);font-size:11px;font-weight:500;background:var(--b-100);color:var(--b-700)}
+.rev-svc{display:inline-block;padding:2px 8px;border-radius:var(--r-full);font-size:11px;font-weight:500;background:var(--p-50);color:var(--p-700);margin-bottom:8px}
+.rev-text{font-size:14px;color:var(--b-700);line-height:1.75}
+.btn-more{background:none;border:1.5px solid var(--p-300);color:var(--p-600);font-size:14px;font-weight:600;padding:10px 24px;border-radius:var(--r-full);margin:18px auto 0;display:block;transition:all var(--tr)}
+.btn-more:hover{background:var(--p-50);border-color:var(--p-500)}
+
+/* ═══ FAQ ═══ */
+.faq-list{display:flex;flex-direction:column;gap:8px}
+.faq{border-radius:var(--r-md);background:var(--b-50);border:1px solid var(--divider);overflow:hidden;transition:all var(--tr)}
+.faq[data-open="true"]{background:#fff;border-color:var(--p-200);box-shadow:var(--sh-1)}
+.faq-q{width:100%;text-align:left;padding:16px 20px;background:none;border:none;font-size:14.5px;font-weight:600;color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-q .chv{flex-shrink:0;transition:transform .3s;color:var(--muted);font-size:14px}
+.faq[data-open="true"] .faq-q{color:var(--p-700)}
+.faq[data-open="true"] .chv{transform:rotate(180deg);color:var(--p-600)}
+.faq-a{overflow:hidden;max-height:0;transition:max-height .35s cubic-bezier(0.16,1,0.3,1)}
+.faq-a-inner{padding:0 20px 16px;font-size:14px;color:var(--b-700);line-height:1.75}
+.faq[data-open="true"] .faq-a{max-height:500px}
+.faq-highlight{border-color:var(--p-200);background:var(--p-50)}
+.faq-highlight .faq-q{color:var(--p-700)}
+.faq-chat-btn{display:inline-block;margin-top:12px;padding:9px 20px;border-radius:var(--r-full);background:var(--p-500);border:none;color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:all var(--tr)}
+.faq-chat-btn:hover{background:var(--p-600)}
+.faq-more-cta{margin-top:16px;padding:14px 18px;border-radius:var(--r-md);background:var(--p-50);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq-more-text{font-size:14px;color:var(--p-700);font-weight:500}
+.faq-more-btn{padding:8px 18px;border-radius:var(--r-full);background:#fff;border:1.5px solid var(--p-500);color:var(--p-600);font-size:13px;font-weight:600;flex-shrink:0}
+
+/* ═══ BOOKING CARD ═══ */
+.bk{background:#fff;border-radius:var(--r-xl);border:1px solid var(--border);box-shadow:var(--sh-3);position:sticky;top:82px;overflow:hidden}
+.bk-head{padding:20px 22px 8px;border-bottom:1px solid var(--divider)}
+.bk-head-label{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.bk-mobile-title{display:none;font-size:17px;font-weight:700;color:var(--text);margin-bottom:4px;letter-spacing:-.005em}
+.bk-mobile-sub{display:none;font-size:13px;color:var(--muted);margin-bottom:14px}
+.svc{display:flex;align-items:center;justify-content:space-between;padding:12px;margin:2px 0;border-radius:var(--r-md);cursor:pointer;transition:all var(--tr);border:1.5px solid transparent;min-height:56px}
+.svc:hover{background:var(--b-50)}
+.svc.on{background:var(--p-50);border-color:var(--p-300)}
+.svc-l{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.svc-radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--b-300);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all var(--tr)}
+.svc.on .svc-radio{border-color:var(--p-500);background:var(--p-500)}
+.svc-radio-dot{width:7px;height:7px;border-radius:50%;background:#fff;opacity:0;transition:opacity var(--tr)}
+.svc.on .svc-radio-dot{opacity:1}
+.svc-ico{width:40px;height:40px;border-radius:var(--r-sm);background:var(--b-50);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.svc.on .svc-ico{background:#fff}
+.svc-info{min-width:0}
+.svc-name{font-size:14px;font-weight:700;color:var(--text)}
+.svc-desc{font-size:12px;color:var(--muted);margin-top:1px}
+.svc-price{font-size:15px;font-weight:700;color:var(--text);white-space:nowrap;margin-left:8px}
+.svc-price small{font-size:11px;color:var(--muted);font-weight:500;margin-left:2px}
+
+.bk-body{padding:18px 22px}
+.bk-label{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.date-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.date-chip{padding:8px 14px;border-radius:var(--r-full);font-size:13px;font-weight:500;border:1.5px solid var(--border);background:#fff;color:var(--b-700);cursor:pointer;transition:all var(--tr);min-height:36px;display:inline-flex;align-items:center}
+.date-chip.on{border-color:var(--p-500);background:var(--p-500);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(242,117,65,.25)}
+.date-chip:hover:not(.on){border-color:var(--p-300);background:var(--p-50);color:var(--p-700)}
+
+.bk-visit-hint{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r-md);background:#F0FDF4;border:1px solid #BBF7D0;margin-bottom:14px}
+.bk-visit-i{font-size:16px;flex-shrink:0}
+.bk-visit-t{font-size:12.5px;color:#166534;font-weight:500;line-height:1.55}
+.bk-visit-t strong{font-weight:700}
+
+.bk-guard{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r-md);background:var(--success-pale);margin-bottom:14px}
+.bk-guard-i{font-size:16px;flex-shrink:0}
+.bk-guard-t{font-size:12.5px;color:var(--success);font-weight:500;line-height:1.55}
+
+.btn-pri{width:100%;padding:14px;border-radius:var(--r-full);background:var(--p-500);color:#fff;border:none;font-size:15px;font-weight:700;transition:all var(--tr);box-shadow:var(--sh-btn);letter-spacing:.02em}
+.btn-pri:hover{background:var(--p-600);transform:translateY(-1px);box-shadow:0 10px 22px rgba(242,117,65,.35)}
+.btn-pri:active{transform:translateY(0)}
+.btn-sec{width:100%;padding:12px;border-radius:var(--r-full);background:#fff;color:var(--p-600);border:1.5px solid var(--p-300);font-size:14px;font-weight:600;margin-top:10px;transition:all var(--tr)}
+.btn-sec:hover{background:var(--p-50);border-color:var(--p-500)}
+
+.bk-foot{padding:14px 22px 18px;border-top:1px solid var(--divider);background:var(--b-50)}
+.trust-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.trust-i{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);font-weight:500}
+.trust-i svg{width:12px;height:12px;color:var(--success)}
+
+/* ═══ MOBILE sticky CTA ═══ */
+.mob{display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--border);padding:12px 20px calc(12px + env(safe-area-inset-bottom));z-index:99;box-shadow:0 -4px 24px rgba(31,27,24,.08);transform:translateY(110%);transition:transform .35s cubic-bezier(0.16,1,0.3,1);will-change:transform}
+.mob.show{transform:translateY(0)}
+.mob-in{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto}
+.mob-sel{flex:1;min-width:0;cursor:pointer;padding:4px 0}
+.mob-sel-hint{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1px;display:flex;align-items:center;gap:4px}
+.mob-sel-hint svg{width:10px;height:10px}
+.mob-p{font-size:17px;font-weight:700;color:var(--text);line-height:1.2}
+.mob-p small{font-size:12px;font-weight:500;color:var(--muted);margin-left:4px}
+.mob-btn{flex-shrink:0;padding:13px 26px;border-radius:var(--r-full);background:var(--p-500);color:#fff;border:none;font-size:15px;font-weight:700;box-shadow:var(--sh-btn);transition:all var(--tr)}
+.mob-btn:hover{background:var(--p-600)}
+.mob-btn:active{transform:scale(.97)}
+
+@keyframes bk-pulse{0%{box-shadow:var(--sh-3)}50%{box-shadow:var(--sh-3),0 0 0 6px rgba(242,117,65,.2)}100%{box-shadow:var(--sh-3)}}
+.bk.flash{animation:bk-pulse 1.2s ease}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:960px){
+  .wrap{
+    grid-template-columns:1fr;
+    grid-template-areas:
+      "hero"
+      "side"
+      "main";
+    gap:16px;
+    padding:24px 20px 100px;
+  }
+  .col-side{gap:0}
+  .bk{position:static;box-shadow:var(--sh-3)}
+  .bk-head-label{display:none}
+  .bk-mobile-title{display:block}
+  .bk-mobile-sub{display:block}
+  .svc{padding:14px 12px;min-height:64px}
+  .svc-ico{width:44px;height:44px;font-size:22px}
+  .svc-name{font-size:15px}
+  .svc-desc{font-size:12.5px;margin-top:2px}
+  .svc-price{font-size:16px}
+  .date-chip{padding:10px 16px;font-size:14px;min-height:40px}
+  .btn-pri{padding:15px;font-size:16px}
+  .btn-sec{padding:13px;font-size:15px}
+  .bk-body{padding:20px 22px}
+  .bk-head{padding:20px 22px 10px}
+  .bk-guard-t{font-size:13px}
+  .mob{display:block}
+  .rev-summary{grid-template-columns:1fr;gap:16px}
+  .stat-row{grid-template-columns:1fr 1fr;gap:16px}
+}
+@media(max-width:580px){
+  .nav{padding:0 16px;gap:16px}
+  .nav-links{display:none}
+  .wrap{padding:16px 14px 100px;gap:14px}
+  .hero{padding:22px 20px}
+  .hero-top{flex-direction:column;align-items:center;text-align:center}
+  .hero-tagline{text-align:center}
+  .hero-meta{justify-content:center}
+  .rating{justify-content:center}
+  .card-hd{padding:18px 20px 2px}
+  .card-bd{padding:14px 20px 20px}
+  .td-steps{padding:18px 20px 22px}
+  .pets{flex-wrap:wrap}
+  .conds{grid-template-columns:1fr}
+  .stat-row{padding-top:20px;margin-top:20px}
+  .stat-v{font-size:20px}
+  .g-caption-bar{bottom:44px;padding:0 14px}
+  .g-caption{font-size:14px;max-width:70%}
+  .g-arrow{width:36px;height:36px}
+  .g-prev{left:10px}
+  .g-next{right:10px}
+  .bk-head,.bk-body{padding-left:18px;padding-right:18px}
+  .bk-foot{padding-left:18px;padding-right:18px}
+  .svc-explain-item{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav">
+  <button class="nav-back" onclick="history.back()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    返回
+  </button>
+  <a href="/" class="nav-logo" aria-label="maokiddo 首頁">
+    <svg class="nav-logo-mark" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="19" fill="#F27541"/>
+      <ellipse cx="14" cy="14" rx="3.2" ry="4" fill="#fff"/>
+      <ellipse cx="26" cy="14" rx="3.2" ry="4" fill="#fff"/>
+      <ellipse cx="20" cy="23" rx="8" ry="7" fill="#fff"/>
+      <circle cx="17" cy="22" r="1.2" fill="#F27541"/>
+      <circle cx="23" cy="22" r="1.2" fill="#F27541"/>
+      <path d="M17 26 Q20 28 23 26" stroke="#F27541" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </svg>
+    maokiddo
+  </a>
+  <div class="nav-links">
+    <a href="#" class="nav-link">預約服務</a>
+    <a href="#" class="nav-link">成為寵物照護員</a>
+  </div>
+  <button class="nav-user" aria-label="會員">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+  </button>
+</nav>
+
+<!-- ═══ HERO GALLERY ═══ -->
+<section class="gallery" aria-label="照護員服務照片">
+  <div class="g-main">
+    <img id="g-img" class="g-img"
+      src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1400&q=80"
+      alt="耐心等待膽小貓主動靠近" loading="eager">
+    <div class="g-grad"></div>
+    <div class="g-caption-bar">
+      <div id="g-cap" class="g-caption">耐心等待膽小貓主動靠近，不強迫互動</div>
+      <div class="g-verified"><span class="g-dot-live"></span>真實服務回報</div>
+    </div>
+    <button class="g-arrow g-prev" onclick="gNav(-1)" aria-label="上一張">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="g-arrow g-next" onclick="gNav(1)" aria-label="下一張">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <div class="g-dots" id="g-dots"></div>
+    <div class="g-count"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span id="g-count">1 / 5</span></div>
+  </div>
+  <div class="g-thumbs" id="g-thumbs"></div>
+</section>
+
+<!-- ═══ BODY ═══ -->
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-top">
+      <div class="hero-avatar-wrap">
+        <img class="hero-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=80" alt="林小安" width="88" height="88">
+        <div class="hero-verified-dot" aria-label="已驗證">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </div>
+      <div style="flex:1;min-width:0">
+        <h1 class="hero-name">林小安</h1>
+        <p class="hero-tagline">熟悉膽小貓與高齡犬的到府照護員。用耐心觀察、用專業紀錄，讓不在家的你安心。</p>
+        <div class="hero-meta">
+          <span class="meta-chip">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            桃園市桃園區
+          </span>
+          <span class="meta-chip neutral">🐱 貓 ・ 🐶 犬</span>
+        </div>
+        <div class="rating">
+          <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <span class="r-score">4.9</span>
+          <span class="r-count">（38 則評價）</span>
+          <span class="r-sep">·</span>
+          <span class="r-count">已完成 52 次服務</span>
+        </div>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-v"><span class="stat-dot"></span>30<small>分鐘內</small></div>
+        <div class="stat-l">平均回覆</div>
+      </div>
+      <div class="stat">
+        <div class="stat-v">18<small>家</small></div>
+        <div class="stat-l">回頭客</div>
+      </div>
+      <div class="stat">
+        <div class="stat-v">95<small>%</small></div>
+        <div class="stat-l">照片回報率</div>
+      </div>
+      <div class="stat">
+        <div class="stat-v">100<small>%</small></div>
+        <div class="stat-l">準時抵達</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIDE BOOKING -->
+  <aside class="col-side">
+    <div class="bk" id="bk-card">
+      <div class="bk-head">
+        <div class="bk-head-label">選擇服務</div>
+        <div class="bk-mobile-title">選擇服務</div>
+        <div class="bk-mobile-sub">選擇服務項目與日期，確認後即可預約：</div>
+        <div class="svc on" onclick="pickSvc(this,'到府照護',600)">
+          <div class="svc-l">
+            <div class="svc-radio"><div class="svc-radio-dot"></div></div>
+            <div class="svc-ico">🏠</div>
+            <div class="svc-info">
+              <div class="svc-name">到府照護</div>
+              <div class="svc-desc">餵食・陪伴・環境清潔・遛狗（含）</div>
+            </div>
+          </div>
+          <div class="svc-price">NT$600<small>/次</small></div>
+        </div>
+        <div class="svc" onclick="pickSvc(this,'到府美容',800)">
+          <div class="svc-l">
+            <div class="svc-radio"><div class="svc-radio-dot"></div></div>
+            <div class="svc-ico">✂️</div>
+            <div class="svc-info">
+              <div class="svc-name">到府美容</div>
+              <div class="svc-desc">梳毛・剪指甲・基礎清潔</div>
+            </div>
+          </div>
+          <div class="svc-price">NT$800<small>/次</small></div>
+        </div>
+      </div>
+      <div class="bk-body">
+        <div class="bk-visit-hint">
+          <span class="bk-visit-i">🤝</span>
+          <div class="bk-visit-t"><strong>首次預約建議先安排家訪</strong>，確認毛孩狀況與完成鑰匙交接，家訪完全免費。</div>
+        </div>
+        <div class="bk-label">可預約日期</div>
+        <div class="date-row">
+          <div class="date-chip on" onclick="pickDate(this)">4/18（六）</div>
+          <div class="date-chip" onclick="pickDate(this)">4/19（日）</div>
+          <div class="date-chip" onclick="pickDate(this)">4/21（二）</div>
+          <div class="date-chip" onclick="pickDate(this)">4/22（三）</div>
+          <div class="date-chip" onclick="pickDate(this)">4/24（五）</div>
+        </div>
+        <div class="bk-guard">
+          <span class="bk-guard-i">🛡️</span>
+          <div class="bk-guard-t">透過 maokiddo 預約享平台保障：實名驗證・良民證・46hr 課程・產險與爭議處理支援。</div>
+        </div>
+        <button class="btn-pri" onclick="alert('前往預約流程 (Demo)')">立即預約 ›</button>
+        <button class="btn-sec" onclick="alert('開啟聊天室 (Demo)')">先聊聊需求</button>
+      </div>
+      <div class="bk-foot">
+        <div class="trust-row">
+          <span class="trust-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>實名驗證</span>
+          <span class="trust-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>良民證</span>
+          <span class="trust-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>產險保障</span>
+          <span class="trust-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>合法開立發票</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="col-main">
+
+    <!-- ABOUT -->
+    <section class="card">
+      <div class="card-hd">
+        <div class="hd-icon">🐾</div>
+        <h2>關於我</h2>
+      </div>
+      <div class="card-bd about">
+        <p>嗨！我是小安，從小在家中養了兩隻貓和一隻老犬，很了解不同毛孩的個性與需求。</p>
+        <p>我擅長照顧 <strong>膽小貓、分離焦慮犬與高齡寵物</strong>，服務前會先與飼主詳細確認作息、飲食偏好與特殊習慣，讓毛孩即使在不熟悉的陪伴下也能安心度過。</p>
+        <p>每次服務至少拍 <strong>2 次以上照片</strong>即時回報，讓你不在家也能看到毛孩的狀態。所有服務都透過 maokiddo 平台預約，受產險與平台保障。</p>
+        <div class="about-philosophy">
+          <div class="philo-title">🐾 我的照顧哲學</div>
+          <p>我相信<strong>每隻毛孩都需要按自己的節奏建立信任</strong>。進門之後我不會主動追著牠跑，而是讓毛孩決定什麼時候願意靠近。對膽小或初次見面的毛孩，我會先靜靜坐在旁邊、觀察牠的狀態，等牠主動踏出那一步。</p>
+          <p>強迫互動會讓毛孩更緊張，我寧願花整個服務時間什麼都不做，只陪著牠，也不要讓牠感覺受到威脅。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE EXPLAIN — 服務項目說明 -->
+    <section class="card">
+      <div class="card-hd">
+        <div class="hd-icon">📋</div>
+        <h2>服務項目說明</h2>
+        <span class="hd-sub">不確定包含什麼？</span>
+      </div>
+      <div class="card-bd">
+        <div class="svc-explain">
+
+          <div class="svc-explain-item">
+            <div class="svc-explain-ico">🏠</div>
+            <div>
+              <div class="svc-explain-name">
+                到府照護
+                <span class="svc-explain-price">NT$600 起／次</span>
+              </div>
+              <div class="svc-explain-desc">
+                照護員前往您家，讓毛孩在自己熟悉的環境裡獲得照料，不需要離開、也不用適應陌生環境。服務時間通常為 45–90 分鐘，依毛孩需求彈性調整。包含：定時餵食、補充飲水、貓砂盆與環境清潔、陪伴互動、遛狗散步（已含，不另計費）、即時照片回報、服務後照護紀錄。
+              </div>
+            </div>
+          </div>
+
+          <div class="svc-explain-item">
+            <div class="svc-explain-ico">✂️</div>
+            <div>
+              <div class="svc-explain-name">
+                到府美容
+                <span class="svc-explain-price">NT$800 起／次</span>
+              </div>
+              <div class="svc-explain-desc">
+                照護員攜帶專業工具到府，讓毛孩在最放鬆的環境接受整理。特別適合怕生、容易緊張、不喜歡搭車或不適合外出美容的毛孩。包含：梳毛去廢毛、剪指甲、耳道清潔、趾間毛修剪、局部清潔。建議預留至少 1 小時以上，實際時間依毛孩配合度與毛量而定。
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PET TYPES & SKILLS -->
+    <section class="card">
+      <div class="card-hd">
+        <div class="hd-icon">🐶</div>
+        <h2>可照護的毛孩</h2>
+      </div>
+      <div class="card-bd">
+        <div class="pets">
+          <div class="pet on"><img class="pet-mascot" src="kimi.png" alt="奇咪">貓</div>
+          <div class="pet on"><img class="pet-mascot" src="wonki.png" alt="旺奇">狗</div>
+        </div>
+        <div class="skills-label">可接受狗的體型</div>
+        <div class="dog-size-info">
+          <span class="dog-sz ok">迷你 ＜5 kg</span>
+          <span class="dog-sz-sep">·</span>
+          <span class="dog-sz ok">小型 5–10 kg</span>
+          <span class="dog-sz-sep">·</span>
+          <span class="dog-sz ok">中型 10–20 kg</span>
+          <span class="dog-sz-sep">·</span>
+          <span class="dog-sz no">大型 20–40 kg 暫不接受</span>
+          <span class="dog-sz-sep">·</span>
+          <span class="dog-sz no">超大型 40+ kg 暫不接受</span>
+        </div>
+        <div class="skills-label" style="margin-top:18px">專長與接單經驗</div>
+        <div class="skills">
+          <span class="skill hi">膽小貓</span>
+          <span class="skill hi">高齡犬</span>
+          <span class="skill hi">分離焦慮</span>
+          <span class="skill hi">多貓家庭</span>
+          <span class="skill">定時餵食</span>
+          <span class="skill">特殊飲食</span>
+          <span class="skill">術後陪護</span>
+          <span class="skill">高齡陪伴</span>
+        </div>
+        <div class="skills-label" style="margin-top:14px">照顧風格</div>
+        <div class="skills">
+          <span class="skill style">🐾 不強迫互動</span>
+          <span class="skill style">⏳ 被動等待・讓毛孩主動靠近</span>
+          <span class="skill style">🔇 低刺激進入</span>
+          <span class="skill style">👁️ 行為觀察優先</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE FLOW -->
+    <section class="card">
+      <div class="card-hd">
+        <div class="hd-icon">☀️</div>
+        <h2>我的服務流程</h2>
+      </div>
+      <img class="td-img" src="https://images.unsplash.com/photo-1601758125946-6ec2ef64daf8?auto=format&fit=crop&w=1200&h=675&q=80" alt="照護員與毛孩互動" loading="lazy">
+      <div class="td-steps">
+        <div class="td-step">
+          <div class="td-num free">🤝</div>
+          <div class="td-text">
+            <strong>事前家訪</strong><span class="td-badge">首次必做・免費</span><br>
+            正式服務開始前，先到府見面認識毛孩的個性與生活作息，同時完成鑰匙交接。讓飼主和毛孩對我都放心之後，再開始後續服務。
+          </div>
+        </div>
+        <div class="td-step">
+          <div class="td-num">2</div>
+          <div class="td-text"><strong>抵達前確認照護腳本</strong>：提前查閱當日餵食份量、毛孩的特殊習慣與注意事項，備妥所有需要的用品。</div>
+        </div>
+        <div class="td-step">
+          <div class="td-num">3</div>
+          <div class="td-text"><strong>到府不強迫互動</strong>：讓毛孩主動靠近，觀察當天精神與食慾狀況，給毛孩足夠的安全感。</div>
+        </div>
+        <div class="td-step">
+          <div class="td-num">4</div>
+          <div class="td-text"><strong>依腳本餵食與照護</strong>：確實執行餵食、清潔或遛狗，記錄進食量與環境狀況，有任何異常即刻回報。</div>
+        </div>
+        <div class="td-step">
+          <div class="td-num">5</div>
+          <div class="td-text">
+            <strong>全程即時照片回報</strong>：分三個時間點傳照片，不只是擺拍——<br>
+            <span class="td-sub-item">📸 <strong>進門照</strong>：抵達後拍攝毛孩當下狀態</span>
+            <span class="td-sub-item">📸 <strong>服務中 2–3 張</strong>：餵食、互動或清潔時的真實狀況</span>
+            <span class="td-sub-item">📸 <strong>離開前確認照</strong>：環境整潔與毛孩最終狀態</span>
+          </div>
+        </div>
+        <div class="td-step">
+          <div class="td-num">6</div>
+          <div class="td-text">
+            <strong>完整照護紀錄，服務後送達</strong>：每次結束後填寫結構化紀錄，完整交接給飼主——<br>
+            <span class="td-sub-item">🍽️ <strong>飲食量</strong>：吃了多少、有沒有挑食</span>
+            <span class="td-sub-item">🚽 <strong>如廁次數</strong>：大小便頻率與狀態</span>
+            <span class="td-sub-item">💡 <strong>精神狀態</strong>：活動力、情緒、是否有異狀</span>
+            <span class="td-sub-item">👀 <strong>行為觀察</strong>：特殊動作、叫聲或任何與平常不同的跡象</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTS -->
+    <section class="card">
+      <div class="card-hd">
+        <div class="hd-icon">🎓</div>
+        <h2>已完成的專業訓練</h2>
+        <span class="hd-sub">由 maokiddo 核發</span>
+      </div>
+      <div class="card-bd">
+        <div class="cert-list">
+          <div class="cert">
+            <div class="cert-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="cert-t">maokiddo 初階照護課程（40 小時）</div>
+              <div class="cert-d">涵蓋動物福利法規、動物保護相關法規、基礎營養與零壓力就診、犬貓行為訓練概論。</div>
+              <div class="cert-sub">
+                <span class="cert-chip">動物福利法規</span>
+                <span class="cert-chip">基礎營養 × 零壓力就診</span>
+                <span class="cert-chip">貓犬行為訓練</span>
+              </div>
+            </div>
+          </div>
+          <div class="cert">
+            <div class="cert-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="cert-t">寵物心肺復甦術（Pet CPR）</div>
+              <div class="cert-d">緊急狀況基礎處置能力認證。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONDITIONS -->
+    <section class="card">
+      <div class="card-hd">
+        <div class="hd-icon">🏠</div>
+        <h2>服務條件</h2>
+      </div>
+      <div class="card-bd">
+        <div class="conds">
+          <div class="cond"><span class="cond-ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>僅提供到府服務</div>
+          <div class="cond"><span class="cond-ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>首次預約免費家訪</div>
+          <div class="cond"><span class="cond-ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>需飼主提供疫苗記錄</div>
+          <div class="cond"><span class="cond-ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>可接高齡與特殊需求毛孩</div>
+          <div class="cond"><span class="cond-ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>可接多貓多犬家庭</div>
+          <div class="cond no"><span class="cond-no"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>暫不接受未結紮犬隻</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="card">
+      <div class="card-hd">
+        <div class="hd-icon">💬</div>
+        <h2>飼主評價</h2>
+        <span class="hd-sub">38 則 · 平均 4.9 ★</span>
+      </div>
+      <div class="card-bd">
+        <div class="rev-summary">
+          <div class="rev-overall">
+            <div class="rev-big">4.9</div>
+            <div class="rev-big-stars">★★★★★</div>
+            <div class="rev-big-cnt">共 38 則評價</div>
+          </div>
+          <div class="rev-cats">
+            <div class="rev-cat"><span class="rev-cat-l">溝通表現</span><div class="rev-cat-bar"><div class="rev-cat-fill" style="width:100%"></div></div><span class="rev-cat-v">5.0</span></div>
+            <div class="rev-cat"><span class="rev-cat-l">照護品質</span><div class="rev-cat-bar"><div class="rev-cat-fill" style="width:98%"></div></div><span class="rev-cat-v">4.9</span></div>
+            <div class="rev-cat"><span class="rev-cat-l">準時到場</span><div class="rev-cat-bar"><div class="rev-cat-fill" style="width:100%"></div></div><span class="rev-cat-v">5.0</span></div>
+            <div class="rev-cat"><span class="rev-cat-l">回報詳細</span><div class="rev-cat-bar"><div class="rev-cat-fill" style="width:96%"></div></div><span class="rev-cat-v">4.8</span></div>
+          </div>
+        </div>
+        <div class="rev-list">
+          <article class="rev-item">
+            <header class="rev-top">
+              <div class="rev-avatar">王</div>
+              <div class="rev-meta">
+                <div class="rev-name">W 先生</div>
+                <div class="rev-pet">米克斯貓 ・ 3 歲</div>
+              </div>
+              <div style="text-align:right">
+                <div class="rev-stars">★★★★★</div>
+                <div class="rev-date">2026/03</div>
+              </div>
+            </header>
+            <div class="rev-tags">
+              <span class="rev-tag">😨 極度怕生貓</span>
+              <span class="rev-tag">✈️ 出差 3 天</span>
+            </div>
+            <span class="rev-svc">到府照護</span>
+            <p class="rev-text">我家橘貓見到陌生人就躲衣櫃，光是事前家訪就讓我很驚訝——小安進門直接坐在地板上滑手機，完全不理牠，結果貓咪自己走出來聞她。服務期間每天傳三次照片，連貓主動蹭她腿的那一刻都拍到了，看到那張照片我差點哭出來。</p>
+          </article>
+          <article class="rev-item">
+            <header class="rev-top">
+              <div class="rev-avatar">陳</div>
+              <div class="rev-meta">
+                <div class="rev-name">陳小姐</div>
+                <div class="rev-pet">柴犬 ・ 12 歲 ・ 高齡照護</div>
+              </div>
+              <div style="text-align:right">
+                <div class="rev-stars">★★★★★</div>
+                <div class="rev-date">2026/02</div>
+              </div>
+            </header>
+            <div class="rev-tags">
+              <span class="rev-tag">🐕‍🦺 行動不便老狗</span>
+              <span class="rev-tag">🏥 術後恢復期</span>
+            </div>
+            <span class="rev-svc">到府照護</span>
+            <p class="rev-text">老狗術後恢復、行動不便，每次出門都不放心。小安事前家訪時仔細記了整整一頁筆記，照護時連便便的顏色和次數都回報，回報的照護紀錄甚至比動物醫院的紀錄還詳細。她對老狗的耐心和輕柔真的讓我很感動，現在已經固定每月請她服務。</p>
+          </article>
+          <article class="rev-item">
+            <header class="rev-top">
+              <div class="rev-avatar">林</div>
+              <div class="rev-meta">
+                <div class="rev-name">L 小姐</div>
+                <div class="rev-pet">英短貓 ・ 5 歲 ・ 膽小</div>
+              </div>
+              <div style="text-align:right">
+                <div class="rev-stars">★★★★☆</div>
+                <div class="rev-date">2026/01</div>
+              </div>
+            </header>
+            <div class="rev-tags">
+              <span class="rev-tag">🆕 第一次用平台</span>
+              <span class="rev-tag">🤔 預約前先聊過</span>
+            </div>
+            <span class="rev-svc">到府照護</span>
+            <p class="rev-text">第一次找到府服務，說不緊張是騙人的。但小安在聊天室先回答了我一大堆問題，態度很有耐心，讓我決定試試看。她也主動問了貓咪的很多習慣，感覺這不只是個打工，而是真的在乎毛孩。下次要出遠門應該還會再預約。</p>
+          </article>
+        </div>
+        <button class="btn-more">查看全部 38 則評價</button>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="card">
+      <div class="card-hd">
+        <div class="hd-icon">❓</div>
+        <h2>常見問題</h2>
+      </div>
+      <div class="card-bd">
+        <div class="faq-list">
+          <div class="faq faq-highlight" data-open="false">
+            <button class="faq-q" onclick="toggleFaq(this.parentElement)">還沒確定要不要預約，可以先聊聊嗎？<span class="chv">▾</span></button>
+            <div class="faq-a"><div class="faq-a-inner">當然可以！<strong>不需要先確認日期或付款，直接傳訊息給我就好</strong>。你可以告訴我毛孩的個性、你擔心的地方，或是對服務有任何疑問，我都很樂意在聊天室裡詳細說明。覺得合適再決定預不預約，完全沒有壓力。<br><br><button class="faq-chat-btn" onclick="alert('開啟聊天室 (Demo)')">💬 直接傳訊息給我</button></div></div>
+          </div>
+          <div class="faq" data-open="false">
+            <button class="faq-q" onclick="toggleFaq(this.parentElement)">第一次預約一定要安排家訪嗎？<span class="chv">▾</span></button>
+            <div class="faq-a"><div class="faq-a-inner">強烈建議安排，且家訪完全免費。目的是讓我提前認識毛孩的個性、確認生活作息與照護細節，同時完成鑰匙交接，雙方確認沒問題再正式開始服務。通常在正式服務前 1–3 天進行，約 30–45 分鐘，透過平台聊天室敲定時間即可。</div></div>
+          </div>
+          <div class="faq" data-open="false">
+            <button class="faq-q" onclick="toggleFaq(this.parentElement)">服務中會怎麼回報毛孩狀況？<span class="chv">▾</span></button>
+            <div class="faq-a"><div class="faq-a-inner">每次服務至少傳 2 次即時照片，內容包含進食、活動量與行為觀察。若有特殊情況會立即透過平台聊天室通知。服務結束後也會填寫完整照護紀錄供飼主查閱。</div></div>
+          </div>
+          <div class="faq" data-open="false">
+            <button class="faq-q" onclick="toggleFaq(this.parentElement)">臨時取消或改期怎麼辦？<span class="chv">▾</span></button>
+            <div class="faq-a"><div class="faq-a-inner">請於服務開始前 24 小時內在平台訂單頁申請修改，我會盡量配合。緊急狀況請直接透過聊天室聯絡，詳細取消規範請參閱 maokiddo 服務條款。</div></div>
+          </div>
+          <div class="faq" data-open="false">
+            <button class="faq-q" onclick="toggleFaq(this.parentElement)">毛孩突發狀況會怎麼處理？<span class="chv">▾</span></button>
+            <div class="faq-a"><div class="faq-a-inner">會依事前確認的「緊急聯絡資訊」依序通知飼主與指定獸醫，必要時先行送醫並保留所有單據。maokiddo 平台提供醫療意外理賠申請支援。</div></div>
+          </div>
+        </div>
+        <div class="faq-more-cta">
+          <div class="faq-more-text">還有其他疑問？</div>
+          <button class="faq-more-btn" onclick="alert('開啟聊天室 (Demo)')">先聊聊需求</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- MOBILE sticky CTA -->
+<div class="mob" id="mob">
+  <div class="mob-in">
+    <div class="mob-sel" onclick="scrollToBk()" role="button" aria-label="修改選擇">
+      <div class="mob-sel-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        已選
+      </div>
+      <div class="mob-p" id="mob-p">NT$600<small>・到府照護</small></div>
+    </div>
+    <button class="mob-btn" onclick="alert('前往預約流程 (Demo)')">立即預約</button>
+  </div>
+</div>
+
+<script>
+/* ═══ Gallery ═══ */
+const PHOTOS=[
+  {src:"https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1400&q=80",cap:"耐心等待膽小貓主動靠近，不強迫互動"},
+  {src:"https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=1400&q=80",cap:"每次服務至少傳 2 次即時照片，含飲食與活動狀況"},
+  {src:"https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1400&q=80",cap:"高齡犬：依需求節奏陪伴，輕柔按摩與保暖照顧"},
+  {src:"https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=1400&q=80",cap:"依飼主腳本定時餵食並記錄進食量"},
+  {src:"https://images.unsplash.com/photo-1533743983669-94fa5c4338ec?auto=format&fit=crop&w=1400&q=80",cap:"讓毛孩待在熟悉的環境，維持原本日常作息"}
+];
+const $main=document.getElementById('g-img'),$cap=document.getElementById('g-cap'),$cnt=document.getElementById('g-count'),$dots=document.getElementById('g-dots'),$thumbs=document.getElementById('g-thumbs');
+let idx=0;
+PHOTOS.forEach((p,i)=>{
+  const d=document.createElement('button');d.className='g-dot-btn'+(i===0?' on':'');d.onclick=()=>gGo(i);$dots.appendChild(d);
+  const t=document.createElement('div');t.className='g-thumb'+(i===0?' on':'');t.onclick=()=>gGo(i);t.innerHTML=`<img src="${p.src}" alt="${p.cap}" loading="lazy">`;$thumbs.appendChild(t);
+});
+function gGo(i){
+  idx=(i+PHOTOS.length)%PHOTOS.length;
+  $main.classList.add('fade');
+  setTimeout(()=>{$main.src=PHOTOS[idx].src;$main.alt=PHOTOS[idx].cap;$cap.textContent=PHOTOS[idx].cap;$main.classList.remove('fade')},200);
+  $cnt.textContent=`${idx+1} / ${PHOTOS.length}`;
+  $dots.querySelectorAll('.g-dot-btn').forEach((d,i)=>d.classList.toggle('on',i===idx));
+  $thumbs.querySelectorAll('.g-thumb').forEach((t,i)=>{t.classList.toggle('on',i===idx);if(i===idx)t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})});
+}
+function gNav(d){gGo(idx+d)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')gNav(-1);if(e.key==='ArrowRight')gNav(1)});
+(function(){
+  const el=document.querySelector('.g-main');if(!el)return;let sx=0;
+  el.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  el.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)gNav(dx<0?1:-1)});
+})();
+
+/* ═══ Booking ═══ */
+function pickSvc(el,name,price){
+  document.querySelectorAll('.svc').forEach(s=>s.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('mob-p').innerHTML=`NT$${price}<small>・${name}</small>`;
+}
+function pickDate(el){
+  document.querySelectorAll('.date-chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function scrollToBk(){
+  const bk=document.getElementById('bk-card');
+  if(!bk)return;
+  bk.scrollIntoView({behavior:'smooth',block:'start'});
+  bk.classList.remove('flash');
+  void bk.offsetWidth;
+  bk.classList.add('flash');
+}
+
+/* ═══ 智慧浮現 ═══ */
+(function(){
+  const bk=document.getElementById('bk-card');
+  const mob=document.getElementById('mob');
+  if(!bk||!mob||!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{mob.classList.toggle('show', !e.isIntersecting);});
+  },{threshold:0.12,rootMargin:'-40px 0px 0px 0px'});
+  io.observe(bk);
+})();
+
+/* ═══ FAQ ═══ */
+function toggleFaq(el){
+  const open=el.getAttribute('data-open')==='true';
+  el.setAttribute('data-open',!open);
+}
+
+/* ═══ Reveal animation ═══ */
+if('IntersectionObserver' in window){
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity=1;e.target.style.transform='translateY(0)';obs.unobserve(e.target)}})},{threshold:0.06});
+  document.querySelectorAll('.card,.hero,.bk').forEach((el,i)=>{el.style.cssText+=`opacity:0;transform:translateY(14px);transition:opacity .45s cubic-bezier(0.16,1,0.3,1) ${i*0.04}s,transform .45s cubic-bezier(0.16,1,0.3,1) ${i*0.04}s`;obs.observe(el)});
+}
+</script>
+
+</body>
+</html>
