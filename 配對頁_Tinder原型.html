@@ -87,7 +87,7 @@
   .card{
     position:absolute;inset:0;border-radius:26px;overflow:hidden;background:#ddd;cursor:grab;
     box-shadow:0 22px 50px -18px rgba(70,40,10,.45);will-change:transform;user-select:none;
-    touch-action:none;display:flex;flex-direction:column;justify-content:flex-end;
+    touch-action:manipulation;display:flex;flex-direction:column;justify-content:flex-end;
   }
   .card.dragging{cursor:grabbing;transition:none}
   .card .photo{position:absolute;inset:0;background:linear-gradient(140deg,#FFB36B,#F2701E)}
@@ -461,23 +461,50 @@ function updatePeek(){
 function topCard(){ return cards[0]; }
 
 function attachDrag(el){
-  let startX=0,startY=0,curX=0,curY=0,active=false;
+  let startX=0,startY=0,curX=0,curY=0;
+  let active=false, decided=false, captured=false;
   const stampLike = el.querySelector('.stamp.like');
   const stampNope = el.querySelector('.stamp.nope');
-  function down(x,y){ if(el!==topCard())return; active=true;startX=x;startY=y;el.classList.add('dragging'); }
-  function move(x,y){
-    if(!active)return;
-    curX=x-startX; curY=y-startY;
+
+  function down(e){
+    if(el!==topCard()) return;
+    active=true; decided=false; captured=false;
+    startX=e.clientX; startY=e.clientY; curX=0; curY=0;
+    el.classList.add('dragging');
+  }
+
+  function move(e){
+    if(!active) return;
+    const dx=e.clientX-startX, dy=e.clientY-startY;
+
+    if(!decided){
+      // 等到移動超過 8px 才判斷方向
+      if(Math.abs(dx)<8 && Math.abs(dy)<8) return;
+      decided=true;
+      // 往下滑 → 放手讓瀏覽器滾頁面
+      if(dy>0 && Math.abs(dy)>Math.abs(dx)){
+        active=false; el.classList.remove('dragging'); return;
+      }
+      // 橫向或上滑 → 接管
+      el.setPointerCapture(e.pointerId);
+      captured=true;
+    }
+    if(!captured) return;
+    curX=dx; curY=dy;
     el.style.transform=`translate(${curX}px,${curY}px) rotate(${curX/16}deg)`;
     const k=Math.min(Math.abs(curX)/130,1);
     if(curX>0){stampLike.style.opacity=k;stampNope.style.opacity=0;}
     else{stampNope.style.opacity=k;stampLike.style.opacity=0;}
   }
+
   function up(){
-    if(!active)return; active=false; el.classList.remove('dragging');
+    if(!active && !captured) return;
+    const wasCaptured=captured;
+    active=false; captured=false; decided=false;
+    el.classList.remove('dragging');
     stampLike.style.opacity=0; stampNope.style.opacity=0;
+    if(!wasCaptured){ curX=0; curY=0; return; }
     if(curY<-90 && Math.abs(curY)>Math.abs(curX)){
-      // up swipe → open profile in new tab, reset card position
       el.style.transition='transform .2s ease';
       el.style.transform='';
       setTimeout(()=>{el.style.transition='';},200);
@@ -487,8 +514,9 @@ function attachDrag(el){
     else { el.style.transform=''; }
     curX=0; curY=0;
   }
-  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);down(e.clientX,e.clientY);});
-  el.addEventListener('pointermove',e=>move(e.clientX,e.clientY));
+
+  el.addEventListener('pointerdown',down);
+  el.addEventListener('pointermove',move);
   el.addEventListener('pointerup',up);
   el.addEventListener('pointercancel',up);
 }
